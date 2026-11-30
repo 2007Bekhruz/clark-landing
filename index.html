@@ -4,221 +4,314 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clark — учебный центр</title>
-<meta name="description" content="Запись в учебный центр Clark.">
-<meta name="theme-color" content="#1D3A89">
-<link rel="icon" type="image/png" href="logo.png">
-<meta property="og:image" content="logo.png">
+<meta name="description" content="Запись в учебный центр английского языка Clark.">
+<meta name="theme-color" content="#F87315">
+<link rel="icon" type="image/png" href="logo-dark.png">
+<meta property="og:image" content="logo-dark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --blue:#1D3A89;
-  --orange:#F87315;
-  --line:rgba(255,255,255,.28);
-  --dim:rgba(255,255,255,.62);
+  --blue:#1D3A89; --navy:#13265C; --orange:#F87315; --orange-2:#FF9A4D;
+  --ink:#121C3D; --muted:#5D6787; --field:#F3F5FA; --line:#E2E7F2;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{
-  min-height:100vh;display:flex;flex-direction:column;
-  background:var(--blue);color:#fff;
-  font:400 17px/1.5 "Rubik",system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased;
+  font:400 16px/1.5 "Rubik",system-ui,sans-serif;color:var(--ink);
+  background:linear-gradient(160deg,#FFB27A 0%,var(--orange) 55%,#E5620C 100%) fixed;
+  padding:36px;-webkit-font-smoothing:antialiased;
 }
-.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 32px}
+.frame{max-width:1240px;margin:0 auto;background:#fff;border-radius:6px;padding:0 28px 28px;
+  box-shadow:0 30px 80px -30px rgba(120,40,0,.45)}
 
-header{display:flex;align-items:center;justify-content:space-between;padding:32px 0}
-.logo img{height:64px;display:block}
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 72px}
+.logo img{height:46px;display:block}
+.right{display:flex;align-items:center;gap:12px}
+.lang{display:flex;gap:2px;background:var(--navy);padding:5px;border-radius:999px}
+.lang button{border:0;background:none;color:#fff;font:500 15px "Rubik";padding:9px 16px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.lang button:hover{background:rgba(255,255,255,.1)}
+.lang button.on{background:#fff;color:var(--navy)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;border:0;cursor:pointer;
+  font:500 17px "Rubik";text-decoration:none;transition:transform .15s,box-shadow .2s,background .2s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-o{background:var(--orange);color:#fff;box-shadow:0 8px 20px -8px rgba(248,115,21,.8)}
+.btn-o:hover{background:#FF7F24;transform:translateY(-1px)}
+.btn-w{background:#fff;color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 18px -10px rgba(19,38,92,.35)}
+.btn-w:hover{transform:translateY(-1px)}
 
-.lang{display:flex;gap:18px;font-weight:500;font-size:15px}
-.lang button{background:none;border:0;color:var(--dim);font:inherit;cursor:pointer;padding:4px 0;
-  border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
-.lang button:hover{color:#fff}
-.lang button.on{color:#fff;border-color:var(--orange)}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:92px 24px 0;text-align:center;
+  background:
+    radial-gradient(70% 60% at 100% 100%, rgba(248,115,21,.95) 0%, rgba(248,115,21,.55) 35%, transparent 70%),
+    radial-gradient(60% 55% at 0% 100%, rgba(29,58,137,.55) 0%, transparent 70%),
+    linear-gradient(180deg,#EEF2FC 0%,#F6F1EC 55%,#FBE3D1 100%);
+}
+h1{font-weight:500;font-size:clamp(42px,7vw,92px);line-height:1.04;letter-spacing:-.045em;color:var(--ink)}
+.mark{position:relative;display:inline-block;background:#fff;padding:0 .12em;margin-left:.06em;min-width:.6em;text-align:left}
+.mark .typed{color:var(--blue)}
+.mark::after{content:"";position:absolute;right:-3px;top:8%;bottom:8%;width:3px;background:var(--ink);animation:blink 1s steps(1) infinite}
+.mark::before{content:"";position:absolute;right:-12px;top:-14px;border:10px solid transparent;border-top:14px solid var(--orange);border-bottom:0}
+@keyframes blink{50%{opacity:0}}
+.checks{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 28px;margin:34px 0 0;list-style:none;font-size:18px;color:#2A3354}
+.checks li{display:flex;align-items:center;gap:9px}
+.checks svg{width:18px;height:18px;flex:none}
+.checks b{font-weight:600;color:var(--ink)}
+.cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:36px}
 
-main{flex:1;display:grid;grid-template-columns:1fr 440px;gap:96px;align-items:center;padding:40px 0 80px}
+/* device with form */
+.device{position:relative;max-width:900px;margin:72px auto 0;background:var(--navy);border-radius:30px 30px 0 0;padding:14px 14px 0;
+  box-shadow:0 -10px 50px -20px rgba(19,38,92,.5)}
+.device::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:140px;height:20px;background:var(--navy);border-radius:0 0 12px 12px;z-index:2}
+.screen{background:#fff;border-radius:18px 18px 0 0;display:grid;grid-template-columns:270px 1fr;text-align:left;min-height:420px;overflow:hidden}
+.aside{background:#FAFBFE;border-right:1px solid var(--line);padding:28px 24px;display:flex;flex-direction:column}
+.aside img{height:30px;width:auto;align-self:flex-start}
+.aside h2{font-weight:600;font-size:22px;line-height:1.2;letter-spacing:-.02em;margin-top:34px}
+.aside p{color:var(--muted);font-size:14.5px;margin-top:10px}
+.steps{list-style:none;margin-top:auto;display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.steps li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px}
+.steps li.on{background:#FFF0E5;color:var(--orange);font-weight:500}
+.steps i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.6}
 
-h1{font-weight:800;font-size:clamp(40px,5.4vw,72px);line-height:1;letter-spacing:-.025em;max-width:9.5em}
-h1 em{font-style:normal;color:var(--orange)}
-.intro p{margin-top:28px;max-width:30em;color:var(--dim);font-size:19px}
-
-/* form */
-form{display:grid;gap:30px}
-.f{position:relative}
-.f label,.f .lbl{display:block;font-size:13px;font-weight:500;color:var(--dim);margin-bottom:6px}
-.in{width:100%;background:none;border:0;border-bottom:2px solid var(--line);border-radius:0;
-  color:#fff;font:500 22px "Rubik",sans-serif;padding:6px 0 10px;outline:none;transition:border-color .2s}
-.in::placeholder{color:rgba(255,255,255,.25)}
-.in:focus{border-color:#fff}
-.tel{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--line);transition:border-color .2s}
-.tel:focus-within{border-color:#fff}
-.tel span{font:500 22px "Rubik";color:var(--dim)}
-.tel .in{border:0}
-.pair{display:grid;grid-template-columns:96px 1fr;gap:28px}
-
-.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--line);border-radius:12px;overflow:hidden}
-.seg label{margin:0;cursor:pointer}
-.seg input{position:absolute;opacity:0}
-.seg span{display:block;text-align:center;padding:14px 8px;font:500 16px "Rubik";color:#fff;transition:background .2s,color .2s}
-.seg label + label span{border-left:2px solid var(--line)}
-.seg input:checked + span{background:#fff;color:var(--blue)}
-.seg input:focus-visible + span{outline:2px solid var(--orange);outline-offset:-4px}
-
-.err{display:none;font-size:13px;color:#FFB27A;margin-top:6px}
+.main{padding:28px 30px 30px}
+.main .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.main .top b{font-weight:500;font-size:15px}
+.main .top span{font-size:13px;color:var(--muted)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.f{position:relative}.f.full{grid-column:1/-1}
+.f label,.f .lbl{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:7px}
+.in{width:100%;height:50px;border:1.5px solid transparent;background:var(--field);border-radius:12px;padding:0 14px;
+  font:500 16px "Rubik";color:var(--ink);outline:none;transition:border-color .2s,background .2s,box-shadow .2s}
+.in::placeholder{color:#A3ABC4;font-weight:400}
+.in:focus{background:#fff;border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,58,137,.1)}
+.tel{position:relative}.tel span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:500;color:var(--blue)}
+.tel .in{padding-left:60px}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.type{cursor:pointer}
+.type input{position:absolute;opacity:0}
+.type .card{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:14px;transition:border-color .2s,background .2s}
+.type .ic{width:38px;height:38px;border-radius:10px;background:var(--field);display:grid;place-items:center;flex:none;transition:background .2s}
+.type .ic svg{width:20px;height:20px;stroke:var(--blue)}
+.type b{display:block;font-weight:500;font-size:15.5px}
+.type small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.type:hover .card{border-color:#C6D0E8}
+.type input:checked + .card{border-color:var(--orange);background:#FFF7F1}
+.type input:checked + .card .ic{background:var(--orange)}
+.type input:checked + .card .ic svg{stroke:#fff}
+.type input:focus-visible + .card{box-shadow:0 0 0 4px rgba(29,58,137,.12)}
+.err{display:none;font-size:12.5px;color:#D93A1B;margin-top:5px}
 .f.bad .err{display:block}
-.f.bad .in,.f.bad .tel{border-color:var(--orange)}
-.f.bad .seg{border-color:var(--orange)}
+.f.bad .in{border-color:#F0A08E;background:#FFF6F3}
+.f.bad .type .card{border-color:#F0A08E}
+.submit{grid-column:1/-1;justify-content:center;width:100%;margin-top:4px}
+.submit:disabled{opacity:.6;cursor:wait}
 
-button[type=submit]{margin-top:6px;height:60px;border:0;border-radius:12px;background:var(--orange);color:#fff;
-  font:700 18px "Rubik";cursor:pointer;transition:background .2s,transform .1s}
-button[type=submit]:hover{background:#ff8128}
-button[type=submit]:active{transform:translateY(1px)}
-button[type=submit]:disabled{opacity:.6;cursor:wait}
+.done{display:none;padding:50px 10px;text-align:center}
+.sent form,.sent .top{display:none}.sent .done{display:block}
+.done .ok{width:64px;height:64px;border-radius:50%;background:#FFF0E5;display:grid;place-items:center;margin:0 auto 18px}
+.done h3{font-weight:600;font-size:26px;letter-spacing:-.02em}
+.done p{color:var(--muted);margin-top:6px}
+.done button{margin-top:22px;background:none;border:0;color:var(--orange);font:500 15px "Rubik";cursor:pointer}
 
-.done{display:none}
-.sent form{display:none}
-.sent .done{display:block}
-.done h2{font-weight:800;font-size:40px;line-height:1.05;letter-spacing:-.02em}
-.done p{color:var(--dim);margin-top:14px;font-size:19px}
-.done button{margin-top:28px;background:none;border:0;border-bottom:2px solid var(--orange);color:#fff;font:500 16px "Rubik";cursor:pointer;padding-bottom:2px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding-top:24px}
 
-footer{padding:28px 0;color:var(--dim);font-size:14px}
+/* entrance */
+.up{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+.up.d2{animation-delay:.08s}.up.d3{animation-delay:.16s}.up.d4{animation-delay:.24s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.device{animation:rise .9s .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}}
+[data-t]{transition:opacity .15s}.swap [data-t]{opacity:0}
 
-/* one quiet entrance, nothing else moves */
-.intro,.side{animation:in .7s cubic-bezier(.2,.7,.2,1) both}
-.side{animation-delay:.12s}
-@keyframes in{from{opacity:0;transform:translateY(14px)}}
-[data-t]{transition:opacity .18s}
-.swap [data-t]{opacity:0}
-
-@media (max-width:900px){
-  main{grid-template-columns:1fr;gap:48px;padding:16px 0 56px}
+@media (max-width:980px){
+  header{padding:20px 8px}
+  .screen{grid-template-columns:1fr}
+  .aside{border-right:0;border-bottom:1px solid var(--line);padding:22px}
+  .aside h2{margin-top:18px}
+  .steps{display:none}
 }
-@media (max-width:520px){
-  .wrap{padding:0 22px}
-  header{padding:22px 0}
-  .logo img{height:46px}
-  .lang{gap:14px}
-  .intro p{font-size:17px;margin-top:18px}
-  .in,.tel span{font-size:20px}
-  form{gap:26px}
+@media (max-width:640px){
+  body{padding:10px}
+  .frame{padding:0 10px 10px}
+  header{padding:14px 4px}
+  .logo img{height:36px}
+  .right .btn{display:none}
+  .lang button{padding:8px 12px;font-size:14px}
+  .hero{padding:52px 16px 0;border-radius:20px}
+  .checks{flex-direction:column;align-items:center;gap:8px;font-size:16px;margin-top:24px}
+  .cta .btn{width:100%;justify-content:center}
+  .device{margin-top:44px;padding:8px 8px 0;border-radius:20px 20px 0 0}
+  .device::before{width:90px;height:14px}
+  .main{padding:20px 16px 22px}
+  form{grid-template-columns:1fr}
+  .types{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="frame">
   <header>
-    <a class="logo" href="./"><img src="logo.png" alt="Clark"></a>
-    <nav class="lang" aria-label="Language">
-      <button type="button" data-l="ru">RU</button>
-      <button type="button" data-l="uz">UZ</button>
-      <button type="button" data-l="en">EN</button>
-    </nav>
+    <a class="logo" href="./"><img src="logo-dark.png" alt="Clark"></a>
+    <div class="right">
+      <a class="btn btn-o" href="#form-box"><span data-t="cta"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <nav class="lang" aria-label="Language">
+        <button type="button" data-l="ru">RU</button>
+        <button type="button" data-l="uz">UZ</button>
+        <button type="button" data-l="en">EN</button>
+      </nav>
+    </div>
   </header>
-</div>
 
-<main class="wrap">
-  <section class="intro">
-    <h1 data-t="h1" data-html></h1>
-    <p data-t="sub"></p>
-  </section>
+  <section class="hero">
+    <h1 class="up"><span data-t="h1a"></span><br><span data-t="h1b"></span><span class="mark"><span class="typed" id="typed"></span></span></h1>
 
-  <section class="side" id="side">
-    <form id="form" novalidate>
-      <div class="f" data-f="name">
-        <label for="name" data-t="name"></label>
-        <input class="in" id="name" name="name" autocomplete="name" maxlength="80">
-        <div class="err" data-t="eName"></div>
-      </div>
+    <ul class="checks up d2">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#13265C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-t="c1" data-html></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#13265C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-t="c2" data-html></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#13265C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-t="c3" data-html></span></li>
+    </ul>
 
-      <div class="f" data-f="phone">
-        <label for="phone" data-t="phone"></label>
-        <div class="tel"><span>+998</span><input class="in" id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="90 123 45 67"></div>
-        <div class="err" data-t="ePhone"></div>
-      </div>
+    <div class="cta up d3">
+      <a class="btn btn-o" href="#form-box" data-pick="General English"><span data-t="b1"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-w" href="#form-box" data-pick="Профильный английский"><span data-t="b2"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
 
-      <div class="pair">
-        <div class="f" data-f="age">
-          <label for="age" data-t="age"></label>
-          <input class="in" id="age" inputmode="numeric" maxlength="2">
-          <div class="err" data-t="eAge"></div>
-        </div>
-        <div class="f" data-f="type">
-          <span class="lbl" data-t="type"></span>
-          <div class="seg" role="radiogroup">
-            <label><input type="radio" name="type" value="General English"><span>General</span></label>
-            <label><input type="radio" name="type" value="Профильный английский"><span data-t="prof"></span></label>
+    <div class="device" id="form-box">
+      <div class="screen" id="screen">
+        <aside class="aside">
+          <img src="logo-dark.png" alt="">
+          <h2 data-t="fT"></h2>
+          <p data-t="fP"></p>
+          <ul class="steps">
+            <li class="on"><i></i><span data-t="s1"></span></li>
+            <li><i></i><span data-t="s2"></span></li>
+            <li><i></i><span data-t="s3"></span></li>
+          </ul>
+        </aside>
+
+        <div class="main">
+          <div class="top"><b data-t="formHead"></b><span data-t="formReq"></span></div>
+          <form id="form" novalidate>
+            <div class="f full" data-f="name">
+              <label for="name" data-t="name"></label>
+              <input class="in" id="name" autocomplete="name" maxlength="80" data-ph="phName">
+              <div class="err" data-t="eName"></div>
+            </div>
+            <div class="f" data-f="phone">
+              <label for="phone" data-t="phone"></label>
+              <div class="tel"><span>+998</span><input class="in" id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="90 123 45 67"></div>
+              <div class="err" data-t="ePhone"></div>
+            </div>
+            <div class="f" data-f="age">
+              <label for="age" data-t="age"></label>
+              <input class="in" id="age" inputmode="numeric" maxlength="2" data-ph="phAge">
+              <div class="err" data-t="eAge"></div>
+            </div>
+            <div class="f full" data-f="type">
+              <span class="lbl" data-t="type"></span>
+              <div class="types" role="radiogroup">
+                <label class="type"><input type="radio" name="type" value="General English"><span class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span><b>General English</b><small data-t="tG"></small></span></span></label>
+                <label class="type"><input type="radio" name="type" value="Профильный английский"><span class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span><b data-t="tPT"></b><small data-t="tP"></small></span></span></label>
+              </div>
+              <div class="err" data-t="eType"></div>
+            </div>
+            <button class="btn btn-o submit" type="submit"><span data-t="send"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </form>
+          <div class="done" aria-live="polite">
+            <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F87315" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+            <h3 data-t="okT"></h3>
+            <p data-t="okP"></p>
+            <button type="button" id="again" data-t="again"></button>
           </div>
-          <div class="err" data-t="eType"></div>
         </div>
       </div>
-
-      <button type="submit" data-t="send"></button>
-    </form>
-
-    <div class="done" aria-live="polite">
-      <h2 data-t="okT"></h2>
-      <p data-t="okP"></p>
-      <button type="button" id="again" data-t="again"></button>
     </div>
   </section>
-</main>
-
-<footer class="wrap">© <span id="y"></span> Clark</footer>
+  <footer>© <span id="y"></span> Clark</footer>
+</div>
 
 <script>
 // Адрес веб-приложения Google Apps Script (пишет заявки в Google Sheets)
 const ENDPOINT = "__ENDPOINT__";
 
 const T = {
-  ru:{ title:"Clark — учебный центр",
-    h1:"Английский<br>в&nbsp;<em>Clark</em>",
-    sub:"Оставьте заявку — администратор позвонит, ответит на вопросы и подберёт группу.",
-    name:"ФИО", phone:"Телефон", age:"Возраст", type:"Направление", prof:"Профильный",
-    send:"Записаться",
-    eName:"Укажите имя и фамилию", ePhone:"Номер введён не полностью", eAge:"От 4 до 99", eType:"Выберите направление",
-    okT:"Заявка отправлена", okP:"Спасибо! Мы скоро позвоним.", again:"Отправить ещё одну",
+  ru:{ title:"Clark — учебный центр английского языка", cta:"Записаться",
+    h1a:"Английский язык", h1b:"в центре ", word:"Clark",
+    c1:"Группы <b>по возрасту</b>", c2:"<b>General</b> и <b>профильный</b>", c3:"Удобное <b>расписание</b>",
+    b1:"Записаться на General", b2:"Профильный английский",
+    fT:"Заявка на обучение", fP:"Заполните форму — администратор позвонит и подберёт группу.",
+    s1:"Заявка", s2:"Звонок администратора", s3:"Первый урок",
+    formHead:"Ваши данные", formReq:"Все поля обязательны",
+    name:"ФИО", phName:"Иванов Иван Иванович", phone:"Номер телефона", age:"Возраст", phAge:"Например, 16",
+    type:"Тип обучения", tG:"Общий и разговорный", tPT:"Профильный", tP:"IELTS, CEFR, экзамены",
+    send:"Отправить заявку",
+    eName:"Укажите имя и фамилию", ePhone:"Номер введён не полностью", eAge:"Возраст от 4 до 99", eType:"Выберите тип обучения",
+    okT:"Заявка отправлена", okP:"Спасибо! Администратор скоро вам позвонит.", again:"Отправить ещё одну",
     fail:"Не получилось отправить. Проверьте интернет и попробуйте снова." },
-  uz:{ title:"Clark — o‘quv markazi",
-    h1:"Ingliz tili<br><em>Clark</em>da",
-    sub:"Ariza qoldiring — administrator qo‘ng‘iroq qiladi, savollaringizga javob beradi va guruh tanlab beradi.",
-    name:"F.I.SH.", phone:"Telefon", age:"Yosh", type:"Yo‘nalish", prof:"Profil",
-    send:"Yozilish",
-    eName:"Ism va familiyani kiriting", ePhone:"Raqam to‘liq emas", eAge:"4 dan 99 gacha", eType:"Yo‘nalishni tanlang",
-    okT:"Ariza yuborildi", okP:"Rahmat! Tez orada qo‘ng‘iroq qilamiz.", again:"Yana yuborish",
+  uz:{ title:"Clark — ingliz tili o‘quv markazi", cta:"Yozilish",
+    h1a:"Ingliz tili", h1b:"markazi — ", word:"Clark",
+    c1:"<b>Yoshga qarab</b> guruhlar", c2:"<b>General</b> va <b>profil</b>", c3:"Qulay <b>jadval</b>",
+    b1:"General’ga yozilish", b2:"Profil ingliz tili",
+    fT:"O‘qishga ariza", fP:"Formani to‘ldiring — administrator qo‘ng‘iroq qilib, guruh tanlab beradi.",
+    s1:"Ariza", s2:"Administrator qo‘ng‘irog‘i", s3:"Birinchi dars",
+    formHead:"Ma’lumotlaringiz", formReq:"Barcha maydonlar majburiy",
+    name:"F.I.SH.", phName:"Aliyev Ali Aliyevich", phone:"Telefon raqami", age:"Yosh", phAge:"Masalan, 16",
+    type:"Ta’lim turi", tG:"Umumiy va so‘zlashuv", tPT:"Profil", tP:"IELTS, CEFR, imtihonlar",
+    send:"Ariza yuborish",
+    eName:"Ism va familiyani kiriting", ePhone:"Raqam to‘liq emas", eAge:"Yosh 4 dan 99 gacha", eType:"Ta’lim turini tanlang",
+    okT:"Ariza yuborildi", okP:"Rahmat! Administrator tez orada qo‘ng‘iroq qiladi.", again:"Yana yuborish",
     fail:"Yuborib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring." },
-  en:{ title:"Clark — learning center",
-    h1:"English<br>at&nbsp;<em>Clark</em>",
-    sub:"Leave a request — our administrator will call you, answer your questions and find the right group.",
-    name:"Full name", phone:"Phone", age:"Age", type:"Course", prof:"Specialized",
-    send:"Sign up",
-    eName:"Enter your full name", ePhone:"The number is incomplete", eAge:"From 4 to 99", eType:"Choose a course",
-    okT:"Request sent", okP:"Thank you! We’ll call you soon.", again:"Send another",
+  en:{ title:"Clark — English learning center", cta:"Sign up",
+    h1a:"Learn English", h1b:"with ", word:"Clark",
+    c1:"Groups <b>by age</b>", c2:"<b>General</b> and <b>specialized</b>", c3:"Flexible <b>schedule</b>",
+    b1:"Sign up for General", b2:"Specialized English",
+    fT:"Enrollment request", fP:"Fill in the form — our administrator will call you and find a group.",
+    s1:"Request", s2:"Call from administrator", s3:"First lesson",
+    formHead:"Your details", formReq:"All fields are required",
+    name:"Full name", phName:"John Smith", phone:"Phone number", age:"Age", phAge:"e.g. 16",
+    type:"Course type", tG:"General & conversational", tPT:"Specialized", tP:"IELTS, CEFR, exams",
+    send:"Send request",
+    eName:"Enter your full name", ePhone:"The number is incomplete", eAge:"Age from 4 to 99", eType:"Choose a course type",
+    okT:"Request sent", okP:"Thank you! Our administrator will call you soon.", again:"Send another",
     fail:"Couldn’t send. Check your connection and try again." }
 };
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-let lang = localStorage.getItem("clark-lang");
-if (!T[lang]) lang = "ru";
+let lang = localStorage.getItem("clark-lang"); if (!T[lang]) lang = "ru";
 
-function render(){
+let typeTimer;
+function typeWord(w){
+  clearTimeout(typeTimer); const el = $("#typed"); el.textContent = ""; let i = 0;
+  (function step(){ el.textContent = w.slice(0, ++i); if (i < w.length) typeTimer = setTimeout(step, 110); })();
+}
+function render(first){
   const d = T[lang];
-  document.documentElement.lang = lang;
-  document.title = d.title;
+  document.documentElement.lang = lang; document.title = d.title;
   $$("[data-t]").forEach(el => el.hasAttribute("data-html") ? el.innerHTML = d[el.dataset.t] : el.textContent = d[el.dataset.t]);
+  $$("[data-ph]").forEach(el => el.placeholder = d[el.dataset.ph]);
   $$(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
+  first ? setTimeout(() => typeWord(d.word), 500) : ($("#typed").textContent = d.word);
 }
 $$(".lang button").forEach(b => b.onclick = () => {
   if (b.dataset.l === lang) return;
   lang = b.dataset.l; localStorage.setItem("clark-lang", lang);
   document.body.classList.add("swap");
-  setTimeout(() => { render(); document.body.classList.remove("swap"); }, 180);
+  setTimeout(() => { render(); document.body.classList.remove("swap"); }, 150);
 });
-render();
+render(true);
 $("#y").textContent = new Date().getFullYear();
 
-const phone = $("#phone"), age = $("#age"), form = $("#form");
+// CTA buttons preselect the course type
+$$("[data-pick]").forEach(a => a.addEventListener("click", () => {
+  const r = $(`input[name=type][value="${a.dataset.pick}"]`); r.checked = true;
+  r.closest(".f").classList.remove("bad");
+  setTimeout(() => $("#name").focus({ preventScroll:true }), 500);
+}));
+
+const form = $("#form"), phone = $("#phone"), age = $("#age"), nameIn = $("#name");
 phone.addEventListener("input", () => {
   let v = phone.value.replace(/\D/g, "");
   if (v.length > 9 && v.startsWith("998")) v = v.slice(3);
@@ -227,11 +320,12 @@ phone.addEventListener("input", () => {
 });
 age.addEventListener("input", () => age.value = age.value.replace(/\D/g, "").slice(0, 2));
 form.addEventListener("input", e => e.target.closest(".f")?.classList.remove("bad"));
+form.addEventListener("change", e => e.target.closest(".f")?.classList.remove("bad"));
 
 function check(){
   let ok = true;
   const mark = (k, bad) => { $(`.f[data-f="${k}"]`).classList.toggle("bad", bad); if (bad) ok = false; };
-  mark("name", $("#name").value.trim().length < 3);
+  mark("name", nameIn.value.trim().length < 3);
   mark("phone", phone.value.replace(/\D/g, "").length !== 9);
   mark("age", !(+age.value >= 4 && +age.value <= 99));
   mark("type", !form.querySelector("[name=type]:checked"));
@@ -241,10 +335,9 @@ function check(){
 form.addEventListener("submit", async e => {
   e.preventDefault();
   if (!check()) { $(".f.bad input")?.focus(); return; }
-  const btn = form.querySelector("[type=submit]");
-  btn.disabled = true;
+  const btn = form.querySelector("[type=submit]"); btn.disabled = true;
   const body = new URLSearchParams({
-    name: $("#name").value.trim().replace(/\s+/g, " "),
+    name: nameIn.value.trim().replace(/\s+/g, " "),
     phone: "+998 " + phone.value,
     age: age.value,
     type: form.querySelector("[name=type]:checked").value,
@@ -253,15 +346,11 @@ form.addEventListener("submit", async e => {
   });
   try {
     await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body });
-    form.reset();
-    $("#side").classList.add("sent");
-  } catch {
-    alert(T[lang].fail);
-  } finally {
-    btn.disabled = false;
-  }
+    form.reset(); $("#screen").classList.add("sent");
+  } catch { alert(T[lang].fail); }
+  finally { btn.disabled = false; }
 });
-$("#again").onclick = () => $("#side").classList.remove("sent");
+$("#again").onclick = () => $("#screen").classList.remove("sent");
 </script>
 </body>
 </html>
