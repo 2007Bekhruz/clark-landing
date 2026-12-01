@@ -274,7 +274,7 @@ form.addEventListener("submit", async e => {
     phone: "+998 " + phone.value,
     age: age.value,
     type: form.querySelector("[name=type]:checked").value,
-    profession: isProf() ? profIn.value.trim() : "",
+    profession: (isProf() && profIn.value.trim()) || "—",
     lang: lang.toUpperCase(),
     source: location.origin + location.pathname
   });
