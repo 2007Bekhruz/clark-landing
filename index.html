@@ -75,6 +75,10 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
 .f.bad .err{display:block}
 .f.bad .in{border-color:#F0A08E;background:#FFF6F3}
 .f.bad .opt{border-color:#F0A08E}
+.prof{animation:reveal .35s cubic-bezier(.2,.7,.2,1)}
+.prof[hidden]{display:none}
+.opt-tag{font-weight:400;color:#A3ABC4}
+@keyframes reveal{from{opacity:0;transform:translateY(-6px)}}
 .submit{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;height:56px;margin-top:6px;border:0;border-radius:999px;
   background:var(--orange);color:#fff;font:500 17px "Rubik";cursor:pointer;box-shadow:0 10px 24px -10px rgba(248,115,21,.9);transition:background .2s,transform .15s}
 .submit svg{width:18px;height:18px}
@@ -154,6 +158,10 @@ footer{text-align:center;color:rgba(255,255,255,.55);font-size:13px;padding:48px
           </div>
           <div class="err" data-t="eType"></div>
         </div>
+        <div class="f full prof" id="profBox" hidden>
+          <label for="profession"><span data-t="profL"></span> <span class="opt-tag" data-t="optional"></span></label>
+          <input class="in" id="profession" maxlength="100" data-ph="profPh">
+        </div>
         <button class="submit" type="submit"><span data-t="send"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
       <div class="done" aria-live="polite">
@@ -178,6 +186,7 @@ const T = {
     fT:"Запишитесь на обучение", fP:"Администратор перезвонит и подберёт группу",
     name:"ФИО", phName:"Иванов Иван Иванович", phone:"Номер телефона", age:"Возраст", phAge:"Например, 16",
     type:"Тип обучения", tG:"Общий и разговорный", tPT:"Профильный", tP:"Под вашу профессию и сферу работы",
+    profL:"Ваша профессия или сфера работы", profPh:"Например, врач, IT, продажи", optional:"(необязательно)",
     send:"Отправить заявку",
     eName:"Укажите имя и фамилию", ePhone:"Номер введён не полностью", eAge:"Возраст от 4 до 99", eType:"Выберите тип обучения",
     okT:"Заявка отправлена", okP:"Спасибо! Администратор скоро вам позвонит.", again:"Отправить ещё одну",
@@ -188,6 +197,7 @@ const T = {
     fT:"O‘qishga yoziling", fP:"Administrator qo‘ng‘iroq qilib, guruh tanlab beradi",
     name:"F.I.SH.", phName:"Aliyev Ali Aliyevich", phone:"Telefon raqami", age:"Yosh", phAge:"Masalan, 16",
     type:"Ta’lim turi", tG:"Umumiy va so‘zlashuv", tPT:"Profil", tP:"Kasbingiz va faoliyat sohangizga mos",
+    profL:"Kasbingiz yoki faoliyat sohangiz", profPh:"Masalan, shifokor, IT, savdo", optional:"(ixtiyoriy)",
     send:"Ariza yuborish",
     eName:"Ism va familiyani kiriting", ePhone:"Raqam to‘liq emas", eAge:"Yosh 4 dan 99 gacha", eType:"Ta’lim turini tanlang",
     okT:"Ariza yuborildi", okP:"Rahmat! Administrator tez orada qo‘ng‘iroq qiladi.", again:"Yana yuborish",
@@ -198,6 +208,7 @@ const T = {
     fT:"Sign up for classes", fP:"Our administrator will call you and find a group",
     name:"Full name", phName:"John Smith", phone:"Phone number", age:"Age", phAge:"e.g. 16",
     type:"Course type", tG:"General & conversational", tPT:"Specialized", tP:"Tailored to your profession",
+    profL:"Your profession or field", profPh:"e.g. doctor, IT, sales", optional:"(optional)",
     send:"Send request",
     eName:"Enter your full name", ePhone:"The number is incomplete", eAge:"Age from 4 to 99", eType:"Choose a course type",
     okT:"Request sent", okP:"Thank you! Our administrator will call you soon.", again:"Send another",
@@ -239,6 +250,10 @@ phone.addEventListener("input", () => {
 age.addEventListener("input", () => age.value = age.value.replace(/\D/g, "").slice(0, 2));
 form.addEventListener("input", e => e.target.closest(".f")?.classList.remove("bad"));
 form.addEventListener("change", e => e.target.closest(".f")?.classList.remove("bad"));
+const profBox = $("#profBox"), profIn = $("#profession");
+const isProf = () => form.querySelector("[name=type]:checked")?.value === "Профильный английский";
+function syncProf(){ profBox.hidden = !isProf(); if (profBox.hidden) profIn.value = ""; }
+$$("[name=type]").forEach(r => r.addEventListener("change", syncProf));
 
 function check(){
   let ok = true;
@@ -259,12 +274,13 @@ form.addEventListener("submit", async e => {
     phone: "+998 " + phone.value,
     age: age.value,
     type: form.querySelector("[name=type]:checked").value,
+    profession: isProf() ? profIn.value.trim() : "",
     lang: lang.toUpperCase(),
     source: location.origin + location.pathname
   });
   try {
     await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body });
-    form.reset(); $("#card").classList.add("sent");
+    form.reset(); syncProf(); $("#card").classList.add("sent");
   } catch { alert(T[lang].fail); }
   finally { btn.disabled = false; }
 });
